@@ -19,12 +19,13 @@ See [contracts.md](contracts.md). Deterministic code owns IDs, dates, numbers, p
 - `tests/`: contract and failure-path tests.
 - `evidence/`: runtime evidence output; generated files are local and must not contain secrets.
 - `contracts.md`: input, LLM, and destination contracts.
+- `README.md`: setup and day-by-day run guide.
 - `requirements.txt`: runtime and test dependencies.
 - `.env.example`: variable names only; copy to `.env` and add a private key locally.
 
 ## Commands
 - Install: `python -m pip install -r requirements.txt`
-- Start mock CRM: `uvicorn src.mock_crm:app --reload --port 8000`
+- Start mock CRM: `uvicorn src.mock_crm:app --reload --reload-dir src --port 8000`
 - Process examples: `python -m src.pipeline --input-dir examples --crm-url http://127.0.0.1:8000 --evidence-dir evidence`
 - Tests: `python -m pytest -q`
 - LLM mode requires `OPENAI_API_KEY` and `OPENAI_MODEL` in `.env`; do not commit `.env`.

@@ -22,6 +22,20 @@ def test_invalid_input_type():
     with pytest.raises(ContractError, match="invalid input type"):
         validate_input(bad)
 
+def test_invalid_input_is_rejected_before_destination_client(tmp_path, monkeypatch):
+    from src import pipeline
+    source = tmp_path / "input"; source.mkdir()
+    bad = dict(VALID); del bad["body"]
+    (source / "bad.json").write_text(json.dumps(bad))
+    def forbidden_client(*args, **kwargs):
+        raise AssertionError("destination client must not be constructed for invalid-only input")
+    monkeypatch.setattr(pipeline, "CRMClient", forbidden_client)
+    evidence = tmp_path / "evidence"
+    run(source, "http://unused", evidence)
+    result = json.loads(next(evidence.glob("*.json")).read_text())
+    assert result["outcome"] == "rejected"
+    assert result["source_input"] == bad
+
 # 3. LLM reply is not valid JSON
 
 def test_llm_invalid_json():
@@ -74,6 +88,8 @@ def test_duplicate_source_record_blocked(tmp_path, monkeypatch):
     results = [json.loads(p.read_text()) for p in evidence.glob("*.json")]
     assert crm.calls == 1
     assert sorted(x["outcome"] for x in results) == ["duplicate", "success"]
+    duplicate = next(x for x in results if x["outcome"] == "duplicate")
+    assert duplicate["source_input"]["email_id"] == VALID["email_id"]
 
 def test_invalid_extraction_never_reaches_destination():
     bad = dict(GOOD, travel_dates_text="in July")
