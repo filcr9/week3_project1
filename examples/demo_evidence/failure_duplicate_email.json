@@ -1,0 +1,16 @@
+{
+  "recorded_at": "2026-12-16T18:46:31.773416+00:00",
+  "source_input": {
+    "email_id": "mail-001",
+    "received_at": "2026-04-02T10:30:00+01:00",
+    "sender_email": "alex@example.test",
+    "sender_name": "Alex",
+    "thread_id": "thread-001",
+    "subject": "Lisbon weekend in June",
+    "body": "Hello, my partner and I would like a city break in Lisbon from 12-15 June 2026. We are two travellers and our budget is €900. A quiet hotel near public transport would be ideal."
+  },
+  "llm_reply": null,
+  "final_destination_record": null,
+  "outcome": "duplicate",
+  "error": "duplicate source email_id"
+}

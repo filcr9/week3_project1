@@ -1,0 +1,33 @@
+{
+  "recorded_at": "2026-12-16T18:46:34.536610+00:00",
+  "source_input": {
+    "email_id": "mail-004",
+    "received_at": "2026-04-04T11:15:00Z",
+    "sender_email": "sam@example.test",
+    "sender_name": "Sam",
+    "thread_id": "thread-002",
+    "subject": "Re: Beach holiday in Madeira",
+    "body": "Following up on my Madeira beach holiday inquiry: our dates are 8-14 August 2026. Still 3 people and around €2,000. Please include a step-free hotel."
+  },
+  "llm_reply": "{\n  \"destination\": \"Madeira\",\n  \"travel_dates_text\": \"8-14 August 2026\",\n  \"travellers_text\": \"3 people\",\n  \"budget_text\": \"around €2,000\",\n  \"trip_type\": \"beach\",\n  \"special_requests\": \"step-free hotel\",\n  \"summary\": \"The inquiry is for a beach holiday in Madeira from 8-14 August 2026. There are 3 travellers with a budget of around €2,000.\"\n}",
+  "final_destination_record": {
+    "lead_id": "mail-002",
+    "email_id": "mail-004",
+    "thread_id": "thread-002",
+    "destination": "Madeira",
+    "travel_dates_text": "8-14 August 2026",
+    "start_date": "2026-08-08",
+    "end_date": "2026-08-14",
+    "travellers_text": "3 people",
+    "travellers_count": 3,
+    "budget_text": "around €2,000",
+    "budget_amount": 2000.0,
+    "trip_type": "beach",
+    "special_requests": "step-free hotel",
+    "summary": "The inquiry is for a beach holiday in Madeira from 8-14 August 2026. There are 3 travellers with a budget of around €2,000.",
+    "status": "Ready",
+    "source_received_at": "2026-04-04T11:15:00Z"
+  },
+  "outcome": "success",
+  "error": null
+}

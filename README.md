@@ -75,3 +75,26 @@ Each processed input writes an evidence JSON file under `evidence/`, including t
 - `contracts.md`: input, LLM, and destination contracts.
 - `agents.md`: scope, safeguards, commands, and definition of done.
 - `.env.example`: configuration variable names and placeholders only.
+## The problem
+
+Travel teams receive trip requests by email. Staff often have to read each message, copy travel details into a CRM, check for duplicates, and remember which requests need follow-up. This project demonstrates how to organise that first step.
+
+## End-to-end flow
+
+```text
+Email JSON
+  ↓
+Validate required fields
+  ├─ Invalid → Reject and save failure evidence
+  ↓ Valid
+Check duplicate email ID and existing thread
+  ↓
+LLM extracts details from subject and body
+  ↓
+Validate the JSON and check facts against the email
+  ↓
+Python normalises dates and numbers, then sets lead status
+  ↓
+Create or update a lead in the local mock CRM
+  ↓
+Save input, LLM reply, CRM record, and outcome as evidence
