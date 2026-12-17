@@ -98,3 +98,21 @@ Python normalises dates and numbers, then sets lead status
 Create or update a lead in the local mock CRM
   ↓
 Save input, LLM reply, CRM record, and outcome as evidence
+## Success criteria
+
+- Invalid emails are rejected before the LLM or CRM is called.
+- The LLM receives only the email subject and body.
+- The LLM response is checked before use.
+- Python handles dates, numbers, lead status, duplicate emails, and thread updates.
+- Invalid results are never sent to the CRM.
+- The project saves evidence and passes its automated tests.
+
+## Results
+
+- Five synthetic email files were used in the demo.
+- A repeated email ID was skipped.
+- A new email in an existing thread updated that thread’s CRM lead.
+- The run produced three CRM leads.
+- An email missing its required body was rejected.
+- The test suite passed: **8 passed**.
+- Example success and failure evidence is in `examples/demo_evidence/`.
