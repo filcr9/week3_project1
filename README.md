@@ -2,6 +2,10 @@
 
 A five-day bootcamp project that turns synthetic travel inquiry emails into CRM leads. Deterministic Python validates input, normalizes dates and numbers, sets status, blocks duplicate `email_id` values, updates matching `thread_id` leads, and records evidence. The LLM has one task: extract language fields from the email subject and body.
 
+## The problem
+
+Travel teams receive trip requests by email. Staff often have to read each message, copy travel details into a CRM, check for duplicates, and remember which requests need follow-up. This project demonstrates how to organise that first step.
+
 ## Scope
 
 - Synthetic JSON emails only.
@@ -75,9 +79,8 @@ Each processed input writes an evidence JSON file under `evidence/`, including t
 - `contracts.md`: input, LLM, and destination contracts.
 - `agents.md`: scope, safeguards, commands, and definition of done.
 - `.env.example`: configuration variable names and placeholders only.
-## The problem
 
-Travel teams receive trip requests by email. Staff often have to read each message, copy travel details into a CRM, check for duplicates, and remember which requests need follow-up. This project demonstrates how to organise that first step.
+
 
 ## End-to-end flow
 
