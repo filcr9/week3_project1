@@ -98,6 +98,8 @@ Python normalises dates and numbers, then sets lead status
 Create or update a lead in the local mock CRM
   ↓
 Save input, LLM reply, CRM record, and outcome as evidence
+```
+
 ## Success criteria
 
 - Invalid emails are rejected before the LLM or CRM is called.
